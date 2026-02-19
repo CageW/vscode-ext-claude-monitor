@@ -1,0 +1,118 @@
+{
+  "name": "claude-code-monitor",
+  "displayName": "Claude Code Monitor",
+  "description": "Monitor Claude Code session activity in VS Code status bar and sidebar",
+  "version": "0.1.0",
+  "publisher": "cagewang",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "claude",
+    "claude-code",
+    "monitor",
+    "ai",
+    "anthropic"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claude-monitor.showDetails",
+        "title": "Claude Monitor: Show Details",
+        "icon": "$(hubot)"
+      },
+      {
+        "command": "claude-monitor.refresh",
+        "title": "Claude Monitor: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "claude-monitor.selectSession",
+        "title": "Claude Monitor: Select Session",
+        "icon": "$(list-tree)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "claude-monitor",
+          "title": "Claude Monitor",
+          "icon": "$(hubot)"
+        }
+      ]
+    },
+    "views": {
+      "claude-monitor": [
+        {
+          "id": "claudeMonitorSession",
+          "name": "Session Info"
+        },
+        {
+          "id": "claudeMonitorTokens",
+          "name": "Token Usage"
+        },
+        {
+          "id": "claudeMonitorStats",
+          "name": "Statistics"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "claude-monitor.refresh",
+          "when": "view =~ /^claudeMonitor/",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Claude Monitor",
+      "properties": {
+        "claudeMonitor.refreshInterval": {
+          "type": "number",
+          "default": 5000,
+          "minimum": 1000,
+          "maximum": 60000,
+          "description": "Refresh interval in milliseconds (1000-60000)"
+        },
+        "claudeMonitor.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show status bar item"
+        },
+        "claudeMonitor.statusBarPosition": {
+          "type": "string",
+          "default": "right",
+          "enum": ["left", "right"],
+          "description": "Status bar item position"
+        },
+        "claudeMonitor.statusBarPriority": {
+          "type": "number",
+          "default": 100,
+          "description": "Status bar item priority (higher = more to the left)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
